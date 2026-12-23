@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#132b2d">
+<title>StallPlan Lite — Exhibition Layout Planner</title>
+<style>
+:root{color-scheme:light;--ink:#172b2b;--muted:#637674;--line:#d9e3df;--paper:#fff;--bg:#eef3ef;--accent:#176c59;--light:#d9eee4;--dark:#132b2d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #76bba3;outline-offset:2px}header{background:var(--dark);color:#fff;padding:18px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:22px;letter-spacing:-.07em;margin:0;font-weight:800}.brand{display:flex;align-items:center;gap:10px}.mark{width:36px;height:36px;display:grid;place-items:center;background:#b9e7ce;border-radius:10px;color:#153e35;font-size:24px}header small{display:block;color:#bcd2ce;font-size:12px;letter-spacing:.01em}header .actions{display:flex;gap:7px;flex-wrap:wrap}button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 12px;border-radius:8px;font-weight:650;font-size:13px;min-height:40px}button:hover{background:#edf6ef}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button.primary:hover{background:#125443}header button{background:#254245;color:white;border-color:#476565}header button:hover{background:#355356}main{max-width:1500px;margin:auto;padding:20px clamp(12px,3vw,40px) 30px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #24443a08;min-width:0;overflow:hidden}.panel-title{padding:16px 17px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.panel-title h2,h2{font-size:15px;margin:0;letter-spacing:-.02em}.details{color:var(--muted);font-size:12px}.workspace{display:flex;flex-direction:column;align-self:start}.controls{padding:0 16px 14px;display:flex;gap:8px;align-items:end;flex-wrap:wrap}label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px;font-weight:600;min-width:0}input,select{padding:9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);min-height:40px;width:100%}input[type=checkbox]{width:16px;min-height:16px;margin:0;accent-color:var(--accent)}.controls label{flex:0 1 110px}.controls label.check{flex:0 0 auto;align-self:center;flex-direction:row;align-items:center;margin-left:auto;gap:6px}.board{background:#e9efeb;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px}canvas{display:block;width:100%;height:clamp(370px,58vh,720px);touch-action:none;outline:none}.footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:13px 16px;color:var(--muted);font-size:12px}.footer strong{color:var(--accent)}.sidebar{display:grid;gap:12px;align-content:start}.section{padding:15px}.section h2{margin-bottom:12px}.catalog{display:grid;grid-template-columns:1fr 1fr;gap:7px}.catalog button{text-align:left;display:flex;flex-direction:column;gap:2px;min-height:59px}.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.catalog small{color:var(--muted);font-weight:500;font-size:11px}.list{display:grid;gap:5px;max-height:245px;overflow:auto}.list button{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}.list button.selected{background:var(--light);border-color:#83b99f}.empty{font-size:13px;color:var(--muted);margin:4px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:7px}.wide{grid-column:1/-1}.edit-actions{display:flex;gap:7px;margin-top:10px}.edit-actions button{flex:1}.danger{color:#a02b2b}.status{min-height:20px;font-size:12px;color:var(--accent);margin:9px 0 0}.tiny{font-size:12px;color:var(--muted);margin:8px 0 0}.kbd{padding:2px 5px;background:#e5ebe6;border-radius:4px}.hide{display:none!important}@media(max-width:850px){main{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.sidebar .section:last-child{grid-column:1/-1}canvas{height:clamp(300px,48vh,500px)}}@media(max-width:520px){header{padding:12px}header .actions{width:100%}header .actions button{flex:1;padding:7px;font-size:11px}.sidebar{grid-template-columns:1fr}.controls label{flex:1 1 70px}.controls label.check{margin-left:0}main{padding:10px;gap:10px}.board{padding:2px}.panel-title{padding:12px 12px 9px}.controls{padding:0 12px 10px}canvas{height:330px}.footer{padding:10px 12px}.catalog button{min-height:50px}.section{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">▦</div><div><h1>StallPlan Lite</h1><small>Exhibition layout planner</small></div></div><div class="actions"><button id="new">New plan</button><button id="import">Open JSON</button><button id="save">Save JSON</button><button class="primary" id="export">Export SVG</button><input hidden type="file" id="file" accept=".json,application/json"></div></header>
+<main>
+<section class="panel workspace"><div class="panel-title"><h2>Floor plan</h2><span class="details" id="summary"></span></div>
+<div class="controls"><label>Width (m)<input id="width" type="number" min="0.5" max="100" step="0.1" value="6"></label><label>Depth (m)<input id="depth" type="number" min="0.5" max="100" step="0.1" value="4"></label><button id="resize">Set size</button><label class="check"><input id="snap" type="checkbox" checked> Snap 0.1 m</label></div>
+<div class="board"><canvas id="plan" aria-label="Interactive top view of the exhibition booth. Use the selected item fields to edit exact positions."></canvas></div>
+<div class="footer"><span>Click or tap an item, then drag to move. Use fields for exact sizes.</span><strong id="area"></strong></div></section>
+<aside class="sidebar">
+<section class="panel section"><h2>Add objects</h2><div class="catalog" id="catalog"></div><p class="tiny">Objects are added within the booth boundary.</p></section>
+<section class="panel section"><h2>Layout objects <span class="details" id="count"></span></h2><div class="list" id="list"></div></section>
+<section class="panel section"><h2>Selected object</h2><p id="none" class="empty">Select or add an object to edit its dimensions.</p><div id="editor" class="hide"><div class="fields"><label class="wide">Name<input id="name" maxlength="60"></label><label>X (m)<input type="number" step=".1" id="x"></label><label>Y (m)<input type="number" step=".1" id="y"></label><label>Width (m)<input type="number" min=".1" step=".1" id="w"></label><label>Depth (m)<input type="number" min=".1" step=".1" id="d"></label></div><div class="edit-actions"><button class="primary" id="apply">Apply</button><button id="rotate">Rotate 90°</button><button class="danger" id="delete">Delete</button></div></div><p class="status" role="status" id="status">Saved locally in this browser.</p></section>
+</aside></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('plan'), ctx=canvas.getContext('2d'), KEY='stallplan-lite-v1';
+const types=[
+ {label:'Reception',w:1.5,d:.6,color:'#d4e9d3'},
+ {label:'Display table',w:1.2,d:.6,color:'#f4dfb5'},
+ {label:'Sofa',w:1.8,d:.8,color:'#dce1f3'},
+ {label:'Chair',w:.55,d:.55,color:'#d8dfea'},
+ {label:'Meeting table',w:1.4,d:.8,color:'#edc9b6'},
+ {label:'Partition',w:2,d:.15,color:'#b0c7be'},
+ {label:'LED screen',w:1.5,d:.25,color:'#b9dce8'},
+ {label:'Custom block',w:1,d:1,color:'#e5d9ed'}
+];
+let state={width:6,depth:4,snap:true,items:[]}, selected=null, drag=null, view={scale:1,x:0,y:0}, serial=0;
+const clamp=(v,min,max)=>Math.min(Math.max(v,min),max), r=n=>Math.round(n*100)/100, fmt=n=>Number(n.toFixed(2)).toString();
+function validNumber(n,min,max){return typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max}
+function normalize(item){
+ item.w=r(clamp(item.w,.1,state.width));item.d=r(clamp(item.d,.1,state.depth));
+ item.x=r(clamp(item.x,0,state.width-item.w));item.y=r(clamp(item.y,0,state.depth-item.d));return item
+}
+function load(raw){
+ if(!raw||!validNumber(raw.width,.5,100)||!validNumber(raw.depth,.5,100)||!Array.isArray(raw.items)||raw.items.length>500)throw Error('Invalid booth size or item list.');
+ const ids=new Set();const items=raw.items.map((a,i)=>{
+  if(!a||typeof a.name!=='string'||!validNumber(a.w,.1,100)||!validNumber(a.d,.1,100)||!validNumber(a.x,-100,100)||!validNumber(a.y,-100,100))throw Error('Invalid object at position '+(i+1));
+  let id=typeof a.id==='string'&&a.id&&!ids.has(a.id)?a.id:'import-'+i;while(ids.has(id))id+='-copy';ids.add(id);
+  return {id,name:a.name.slice(0,60)||'Object',x:a.x,y:a.y,w:a.w,d:a.d,color:/^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:'#d4e9d3'}
+ });
+ state={width:r(raw.width),depth:r(raw.depth),snap:raw.snap!==false,items};state.items.forEach(normalize);selected=null;
+}
+try{let raw=localStorage.getItem(KEY);if(raw)load(JSON.parse(raw))}catch{}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{return false}}
+function status(s){$('status').textContent=s}
+function changed(msg){const saved=persist();refresh();status((msg||'Plan updated.')+(saved?'':' Local storage unavailable; use Save JSON.'))}
+function getSelected(){return state.items.find(a=>a.id===selected)}
+function add(type){
+ if(state.items.length>=500){status('Maximum 500 objects.');return}
+ const id='obj-'+Date.now().toString(36)+'-'+(++serial);const a=normalize({id,name:type.label,color:type.color,w:type.w,d:type.d,x:Math.min(.25+state.items.length*.2,state.width-type.w),y:Math.min(.25+state.items.length*.19,state.depth-type.d)});
+ state.items.push(a);selected=id;changed(type.label+' added.');
+}
+for(const t of types){let b=document.createElement('button'), first=document.createElement('span'),sw=document.createElement('i'), sub=document.createElement('small');sw.className='swatch';sw.style.background=t.color;first.append(sw,document.createTextNode(t.label));sub.textContent=fmt(t.w)+' × '+fmt(t.d)+' m';b.append(first,sub);b.onclick=()=>add(t);$('catalog').append(b)}
+function refresh(){
+ $('width').value=state.width;$('depth').value=state.depth;$('snap').checked=state.snap;$('summary').textContent=fmt(state.width)+' × '+fmt(state.depth)+' m';$('count').textContent='('+state.items.length+')';$('area').textContent='Booth: '+fmt(state.width*state.depth)+' m²';
+ const list=$('list');list.replaceChildren();if(!state.items.length){let p=document.createElement('p');p.className='empty';p.textContent='No objects yet. Add one above.';list.append(p)}
+ for(const a of state.items){let b=document.createElement('button');b.className=a.id===selected?'selected':'';let title=document.createElement('span'), sw=document.createElement('i'), dims=document.createElement('span');sw.className='swatch';sw.style.background=a.color;title.append(sw,document.createTextNode(a.name));dims.className='details';dims.textContent=fmt(a.w)+' × '+fmt(a.d);b.append(title,dims);b.onclick=()=>{selected=a.id;refresh()};list.append(b)}
+ let a=getSelected();$('none').classList.toggle('hide',!!a);$('editor').classList.toggle('hide',!a);if(a){for(const k of ['name','x','y','w','d'])$(k).value=a[k]}
+ draw();
+}
+function draw(){
+ const rect=canvas.getBoundingClientRect(), dpr=Math.max(1,window.devicePixelRatio||1), cw=Math.max(rect.width,100),ch=Math.max(rect.height,100);
+ if(canvas.width!==Math.round(cw*dpr)||canvas.height!==Math.round(ch*dpr)){canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);
+ const scale=Math.max(.1,Math.min((cw-76)/state.width,(ch-76)/state.depth)),fw=state.width*scale,fh=state.depth*scale,ox=(cw-fw)/2,oy=(ch-fh)/2;view={scale,x:ox,y:oy};
+ ctx.fillStyle='#ffffff';ctx.fillRect(ox,oy,fw,fh);
+ ctx.save();ctx.beginPath();ctx.rect(ox,oy,fw,fh);ctx.clip();
+ let step=scale>=115?.1:scale>=40?.5:scale>=18?1:Math.ceil(20/scale);
+ ctx.strokeStyle='#e5ece7';ctx.lineWidth=1;ctx.beginPath();
+ for(let x=0;x<=state.width+.0001;x+=step){ctx.moveTo(ox+x*scale,oy);ctx.lineTo(ox+x*scale,oy+fh)}
+ for(let y=0;y<=state.depth+.0001;y+=step){ctx.moveTo(ox,oy+y*scale);ctx.lineTo(ox+fw,oy+y*scale)}ctx.stroke();ctx.restore();
+ ctx.strokeStyle='#284b44';ctx.lineWidth=2;ctx.strokeRect(ox,oy,fw,fh);
+ ctx.fillStyle='#375a53';ctx.font='12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(fmt(state.width)+' m',ox+fw/2,oy-17);ctx.save();ctx.translate(ox-18,oy+fh/2);ctx.rotate(-Math.PI/2);ctx.fillText(fmt(state.depth)+' m',0,0);ctx.restore();
+ for(const a of state.items){
+  const x=ox+a.x*scale,y=oy+a.y*scale,w=a.w*scale,h=a.d*scale;ctx.fillStyle=a.color;ctx.fillRect(x,y,w,h);ctx.strokeStyle=a.id===selected?'#176c59':'#60756f';ctx.lineWidth=a.id===selected?3:1;ctx.strokeRect(x,y,w,h);
+  if(w>=25&&h>=14){ctx.save();ctx.beginPath();ctx.rect(x+2,y+2,Math.max(0,w-4),Math.max(0,h-4));ctx.clip();ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#243e3a';ctx.fillText(a.name,x+w/2,y+h/2,Math.max(0,w-6));ctx.restore()}
+ }
+}
+function point(e){const b=canvas.getBoundingClientRect();return {x:(e.clientX-b.left-view.x)/view.scale,y:(e.clientY-b.top-view.y)/view.scale}}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;let p=point(e),a=[...state.items].reverse().find(a=>p.x>=a.x&&p.x<=a.x+a.w&&p.y>=a.y&&p.y<=a.y+a.d);selected=a?a.id:null;
+ if(a){drag={id:a.id,pointer:e.pointerId,dx:p.x-a.x,dy:p.y-a.y};canvas.setPointerCapture(e.pointerId)}refresh();
+});
+canvas.addEventListener('pointermove',e=>{if(!drag||drag.pointer!==e.pointerId)return;let a=getSelected();if(!a||a.id!==drag.id)return;let p=point(e),snap=v=>state.snap?Math.round(v*10)/10:v;a.x=snap(p.x-drag.dx);a.y=snap(p.y-drag.dy);normalize(a);$('x').value=a.x;$('y').value=a.y;draw()});
+function endDrag(e){if(drag&&drag.pointer===e.pointerId){drag=null;changed('Position updated.')}}canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);canvas.addEventListener('lostpointercapture',endDrag);
+$('resize').onclick=()=>{let w=Number($('width').value),d=Number($('depth').value);if(!validNumber(w,.5,100)||!validNumber(d,.5,100)){status('Enter booth dimensions from 0.5 to 100 m.');return}state.width=r(w);state.depth=r(d);state.items.forEach(normalize);changed('Booth size updated.')};
+$('snap').onchange=()=>{state.snap=$('snap').checked;changed('Snap setting updated.')};
+$('apply').onclick=()=>{let a=getSelected();if(!a)return;let x=Number($('x').value),y=Number($('y').value),w=Number($('w').value),d=Number($('d').value);if(!validNumber(w,.1,100)||!validNumber(d,.1,100)||!Number.isFinite(x)||!Number.isFinite(y)){status('Enter valid coordinates and dimensions.');return}Object.assign(a,{name:$('name').value.trim()||'Object',x,y,w,d});normalize(a);changed('Object updated (kept within booth).')};
+$('rotate').onclick=()=>{let a=getSelected();if(!a)return;const temp=a.w;if(a.d>state.width||temp>state.depth){status('Rotated object would not fit inside booth.');return}a.w=a.d;a.d=temp;normalize(a);changed('Rotated 90°.')};
+$('delete').onclick=()=>{if(!getSelected())return;state.items=state.items.filter(a=>a.id!==selected);selected=null;changed('Object deleted.')};
+$('new').onclick=()=>{if(state.items.length&&!confirm('Start a new plan? Export the current plan first if needed.'))return;state={width:6,depth:4,snap:true,items:[]};selected=null;changed('New plan created.')};
+function download(name,content,mime){const url=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('save').onclick=()=>{download('stallplan-project.json',JSON.stringify({version:1,...state},null,2),'application/json');status('JSON export requested.')};
+$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{let file=$('file').files[0];if(!file)return;try{if(file.size>2e6)throw Error('File exceeds 2 MB.');let raw=JSON.parse(await file.text());if(state.items.length&&!confirm('Replace the current plan with this file?'))return;load(raw);changed('Plan opened.')}catch(e){status('Could not open: '+e.message)}finally{$('file').value=''}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function svg(){
+ const S=1000,p=400,W=state.width*S,H=state.depth*S;
+ const items=state.items.map((a,i)=>{const x=a.x*S,y=a.y*S,w=a.w*S,h=a.d*S;return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+a.color+'" stroke="#536c65" stroke-width="12"/><clipPath id="object'+i+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath><text x="'+(x+w/2)+'" y="'+(y+h/2)+'" dominant-baseline="middle" text-anchor="middle" font-size="'+Math.max(25,Math.min(95,h*.55,w/Math.max(2,a.name.length)*1.3))+'" clip-path="url(#object'+i+')">'+esc(a.name)+'</text></g>'}).join('');
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+(W+2*p)+'mm" height="'+(H+2*p)+'mm" viewBox="'+[-p,-p,W+2*p,H+2*p].join(' ')+'"><title>StallPlan Lite floor plan</title><g font-family="Arial,sans-serif" fill="#223d37"><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="white" stroke="#284b44" stroke-width="18"/><text x="'+W/2+'" y="-160" text-anchor="middle" font-size="120">'+fmt(state.width)+' m</text><text transform="translate(-160 '+H/2+') rotate(-90)" text-anchor="middle" font-size="120">'+fmt(state.depth)+' m</text>'+items+'</g></svg>';
+}
+$('export').onclick=()=>{download('stallplan-layout.svg',svg(),'image/svg+xml');status('SVG export requested.')};
+window.addEventListener('resize',draw);if(window.ResizeObserver)new ResizeObserver(draw).observe(canvas);refresh();
+</script>
+</body>
+</html>
